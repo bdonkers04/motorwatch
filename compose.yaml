@@ -1,0 +1,38 @@
+# The password is for this local demo only. Only the dashboard is reachable from outside Docker,
+# and only from this computer.
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: Local-demo-only-1
+    volumes:
+      - data:/var/opt/mssql
+
+  broker:
+    image: eclipse-mosquitto:2
+    volumes:
+      - ./deploy/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+
+  service:
+    build:
+      context: .
+      args:
+        PROJECT: MotorWatch.Service
+    environment:
+      ConnectionStrings__MotorWatch: Server=sqlserver;Database=MotorWatch;User Id=sa;Password=Local-demo-only-1;TrustServerCertificate=true
+      Mqtt__Host: broker
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on: [sqlserver, broker]
+
+  simulator:
+    build:
+      context: .
+      args:
+        PROJECT: MotorWatch.Simulator
+    command: [broker]
+    depends_on: [broker]
+
+volumes:
+  data:

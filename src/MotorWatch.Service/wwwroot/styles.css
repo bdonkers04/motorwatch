@@ -1,0 +1,249 @@
+/*
+  Control room screens often stay grey while everything is normal and save
+  colour for problems, so a fault is the first thing you see.
+*/
+:root {
+  --page: #d9dbdc;
+  --panel: #e9eaeb;
+  --track: #cfd2d4;
+  --line: #b4b8bb;
+  --text: #24292d;
+  --quiet: #565e64;
+  --normal: #7b848b;
+  --fault: #b3261e;
+  --offline: #8a5a00;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 15px/1.45 "Segoe UI", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2,
+p,
+dl,
+dd,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 24px;
+  padding: 18px 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+h1 {
+  font-size: 20px;
+}
+
+#summary.has-fault {
+  color: var(--fault);
+  font-weight: 600;
+}
+
+#updated {
+  margin-left: auto;
+  color: var(--quiet);
+}
+
+main {
+  max-width: 1320px;
+  margin: auto;
+  padding: 24px 28px 40px;
+}
+
+#motors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 16px;
+}
+
+.motor {
+  padding: 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--normal);
+  border-radius: 4px;
+}
+
+.motor.fault {
+  border-color: var(--fault);
+}
+
+.motor.offline {
+  border-color: var(--offline);
+}
+
+.motor-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.motor h2 {
+  font-size: 16px;
+}
+
+.location,
+.chart-label {
+  color: var(--quiet);
+  font-size: 13px;
+}
+
+.state {
+  align-self: start;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.fault .state {
+  background: var(--fault);
+  border-color: var(--fault);
+  color: #fff;
+}
+
+.offline .state {
+  background: var(--offline);
+  border-color: var(--offline);
+  color: #fff;
+}
+
+.phases {
+  display: grid;
+  gap: 6px;
+  margin: 16px 0;
+}
+
+.phase {
+  display: grid;
+  grid-template-columns: 16px 1fr 58px;
+  align-items: center;
+  gap: 10px;
+}
+
+.phase dt {
+  font-weight: 600;
+}
+
+.phase dd {
+  text-align: right;
+}
+
+.bar {
+  position: relative;
+  height: 14px;
+  background: var(--track);
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  background: var(--normal);
+}
+
+/* Marks the motor's current limit. */
+.bar::after {
+  content: "";
+  position: absolute;
+  inset: -3px auto -3px var(--limit);
+  width: 2px;
+  background: var(--text);
+}
+
+.bar.over i,
+.bar.lost {
+  background: var(--fault);
+}
+
+.offline .phases,
+.offline .chart,
+.offline .temperature {
+  opacity: 0.45;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: 70px;
+  margin-top: 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+polyline {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.temperature {
+  margin-top: 12px;
+}
+
+.temperature.hot {
+  color: var(--fault);
+  font-weight: 600;
+}
+
+.faults {
+  display: grid;
+  gap: 4px;
+  min-height: 42px;
+  margin-top: 10px;
+  color: var(--fault);
+  font-size: 14px;
+  list-style: none;
+}
+
+.offline .faults {
+  color: var(--offline);
+}
+
+.log {
+  margin-top: 28px;
+  overflow-x: auto;
+}
+
+.log h2 {
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 7px 12px 7px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+th {
+  color: var(--quiet);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+td.active {
+  color: var(--fault);
+  font-weight: 600;
+}

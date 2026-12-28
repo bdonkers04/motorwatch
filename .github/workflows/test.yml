@@ -1,0 +1,49 @@
+name: Tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      sqlserver:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_SA_PASSWORD: Test-only-password-1
+        ports: ["1433:1433"]
+    env:
+      MOTORWATCH_TEST_SQL: Server=localhost;User Id=sa;Password=Test-only-password-1;TrustServerCertificate=true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - run: dotnet test
+
+  # Starts everything the way the README says to, and checks that readings reach the dashboard.
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up --build --detach
+      - name: Wait for a fault to show on the dashboard
+        run: |
+          for attempt in $(seq 1 60); do
+            if curl -sf http://localhost:8080/api/dashboard | grep -q '"state":"fault"'; then exit 0; fi
+            sleep 2
+          done
+          exit 1
+      - name: Take a screenshot
+        run: |
+          sleep 45
+          google-chrome --headless=new --hide-scrollbars --window-size=1320,1000 --timeout=6000 \
+            --screenshot=dashboard.png http://localhost:8080
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dashboard
+          path: dashboard.png
+      - if: failure()
+        run: docker compose logs --tail 60
