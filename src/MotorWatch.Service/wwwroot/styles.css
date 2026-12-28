@@ -166,9 +166,19 @@ main {
   background: var(--text);
 }
 
-.bar.over i,
-.bar.lost {
+.bar.over i {
   background: var(--fault);
+}
+
+/* A dead phase stays empty, because a full bar would look like high current. */
+.bar.lost {
+  background: none;
+  outline: 2px dashed var(--fault);
+}
+
+.bar.lost + dd {
+  color: var(--fault);
+  font-weight: 600;
 }
 
 .offline .phases,

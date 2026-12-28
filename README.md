@@ -39,7 +39,7 @@ Open <http://localhost:8080>. SQL Server takes up to a minute to start the first
 | 0:20 | The conveyor is overloaded |
 | 1:00 | The pump loses a phase, and its other two phases overload |
 | 1:30 | The compressor's phases become unbalanced |
-| 2:10 | The fan's cooling is blocked, and it overheats |
+| 2:30 | The fan's cooling is blocked, and it overheats |
 | 3:20 | The conveyor stops reporting |
 
 ## How it works

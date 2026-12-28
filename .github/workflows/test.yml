@@ -38,7 +38,7 @@ jobs:
           exit 1
       - name: Take a screenshot
         run: |
-          sleep 45
+          sleep 10
           google-chrome --headless=new --hide-scrollbars --window-size=1320,1000 --timeout=6000 \
             --screenshot=dashboard.png http://localhost:8080
       - uses: actions/upload-artifact@v4

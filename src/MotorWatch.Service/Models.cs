@@ -7,7 +7,11 @@ public record Motor(
     string Location,
     decimal RatedAmps,
     decimal ServiceFactor,
-    decimal MaxTemperatureC);
+    decimal MaxTemperatureC)
+{
+    /// <summary>The most current any phase should draw, rounded to what the dashboard shows.</summary>
+    public decimal MaxAmps => Math.Round(RatedAmps * ServiceFactor, 1, MidpointRounding.AwayFromZero);
+}
 
 /// <summary>One sample from a motor: the current on each phase, and the winding temperature.</summary>
 public record Reading(DateTime RecordedAt, decimal AmpsA, decimal AmpsB, decimal AmpsC, decimal TemperatureC)

@@ -32,7 +32,7 @@ CREATE TABLE alerts (
 CREATE UNIQUE INDEX ux_alerts_open ON alerts (motor_id, kind) WHERE closed_at IS NULL;
 
 INSERT INTO motors (id, name, location, rated_amps, service_factor, max_temperature_c) VALUES
-    ('pump-1',       N'Supply pump, 30 HP',    N'Mechanical room', 32, 1.15, 130),
-    ('compressor-1', N'Air compressor, 25 HP', N'Shop floor',      27, 1.15, 130),
-    ('fan-1',        N'Exhaust fan, 10 HP',    N'Rooftop',         11, 1.15, 130),
-    ('conveyor-1',   N'Conveyor, 7.5 HP',      N'Loading dock',     9, 1.15, 130);
+    ('pump-1',       N'Supply pump',    N'30 HP, mechanical room', 32, 1.15, 130),
+    ('compressor-1', N'Air compressor', N'25 HP, shop floor',      27, 1.15, 130),
+    ('fan-1',        N'Exhaust fan',    N'10 HP, rooftop',         11, 1.15, 130),
+    ('conveyor-1',   N'Conveyor',       N'7.5 HP, loading dock',    9, 1.15, 130);

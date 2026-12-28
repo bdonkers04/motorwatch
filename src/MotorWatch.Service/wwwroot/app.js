@@ -52,7 +52,7 @@ function renderMotor({ motor, state, latest, history, activeAlerts }, now) {
   $('.state', card).textContent = state[0].toUpperCase() + state.slice(1);
 
   if (latest) {
-    const limit = motor.ratedAmps * motor.serviceFactor;
+    const limit = motor.maxAmps;
     const highest = Math.max(latest.ampsA, latest.ampsB, latest.ampsC);
     const phaseLost = activeAlerts.some((alert) => alert.kind === 'PhaseLoss');
     $('.phases', card).append(
@@ -62,7 +62,7 @@ function renderMotor({ motor, state, latest, history, activeAlerts }, now) {
       }),
     );
 
-    $('.chart-label', card).textContent = `Average current, last 5 minutes. Limit ${limit.toFixed(1)} A`;
+    $('.chart-label', card).textContent = `Average of last 5 min, limit ${limit.toFixed(1)} A`;
     drawChart($('svg', card), history, limit, now);
 
     const temperature = $('.temperature', card);

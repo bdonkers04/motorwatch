@@ -10,7 +10,7 @@ public static class Scenario
         ("conveyor-1", Condition.Overload, 20, 50),
         ("pump-1", Condition.PhaseLoss, 60, 75),
         ("compressor-1", Condition.PhaseImbalance, 90, 125),
-        ("fan-1", Condition.BlockedCooling, 130, 185),
+        ("fan-1", Condition.BlockedCooling, 150, 215),
         ("conveyor-1", Condition.Offline, 200, 230),
     ];
 

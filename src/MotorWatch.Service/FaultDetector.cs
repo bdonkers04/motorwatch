@@ -47,8 +47,8 @@ public static class FaultDetector
         Rules =
         [
             (FaultKind.Overload,
-                (motor, r) => r.HighestAmps > motor.RatedAmps * motor.ServiceFactor,
-                (motor, r) => $"Drawing {r.HighestAmps:0.0} A. The limit is {motor.RatedAmps * motor.ServiceFactor:0.0} A."),
+                (motor, r) => r.HighestAmps > motor.MaxAmps,
+                (motor, r) => $"Drawing {r.HighestAmps:0.0} A. The limit is {motor.MaxAmps:0.0} A."),
 
             (FaultKind.PhaseLoss,
                 HasLostPhase,
