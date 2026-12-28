@@ -48,20 +48,20 @@ public static class FaultDetector
         [
             (FaultKind.Overload,
                 (motor, r) => r.HighestAmps > motor.MaxAmps,
-                (motor, r) => $"Drawing {r.HighestAmps:0.0} A. The limit is {motor.MaxAmps:0.0} A."),
+                (motor, r) => $"Current reached {r.HighestAmps:0.0} A. The limit is {motor.MaxAmps:0.0} A."),
 
             (FaultKind.PhaseLoss,
                 HasLostPhase,
-                (_, r) => $"Phase {LowestPhase(r)} dropped to {r.LowestAmps:0.0} A while the motor is running."),
+                (_, r) => $"Phase {LowestPhase(r)} dropped to {r.LowestAmps:0.0} A while the motor was running."),
 
             // A lost phase is also badly unbalanced, so report only the more serious fault.
             (FaultKind.PhaseImbalance,
                 (motor, r) => IsRunning(motor, r) && !HasLostPhase(motor, r) && Imbalance(r) > MaxImbalance,
-                (_, r) => $"Phase currents are {Imbalance(r):P0} out of balance."),
+                (_, r) => $"Phase currents were {Imbalance(r) * 100:0}% out of balance."),
 
             (FaultKind.HighTemperature,
                 (motor, r) => r.TemperatureC > motor.MaxTemperatureC,
-                (motor, r) => $"Windings are at {r.TemperatureC:0} °C. The limit is {motor.MaxTemperatureC:0} °C."),
+                (motor, r) => $"Windings reached {r.TemperatureC:0} °C. The limit is {motor.MaxTemperatureC:0} °C."),
         ];
 
     private static bool HasLostPhase(Motor motor, Reading reading) =>
